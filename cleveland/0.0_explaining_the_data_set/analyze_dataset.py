@@ -30,8 +30,8 @@ COLUMN_NAMES = [
 ]
 
 # Output files
-CSV_REPORT = Path("dataset_analysis_report.csv")
-TXT_REPORT = Path("dataset_analysis_report.txt")
+CSV_REPORT = Path(__file__).resolve().parent / "dataset_analysis_report.csv"
+TXT_REPORT = Path(__file__).resolve().parent / "dataset_analysis_report.txt"
 
 
 # ==========================================
