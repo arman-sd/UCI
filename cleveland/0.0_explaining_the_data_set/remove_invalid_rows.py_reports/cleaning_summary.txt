@@ -1,0 +1,18 @@
+INVALID ROW REMOVAL REPORT
+==================================================
+
+Original dataset: processed.cleveland.csv
+Output dataset: processed.cleveland_cleaned.csv
+Date: 2026-12-05 17:45:07
+
+Original rows: 303
+Removed rows: 6
+Remaining rows: 297
+Removal percentage: 1.98%
+
+REMOVAL CRITERIA
+--------------------------------------------------
+1. Negative numerical values.
+2. Non-numerical values.
+3. Missing values.
+4. A row is removed if at least one cell is invalid.
