@@ -1,0 +1,161 @@
+DATASET ANALYSIS REPORT
+============================================================
+
+Dataset: processed.cleveland.csv
+Analysis date: 2026-12-05 16:01:56
+Number of rows: 303
+Number of columns: 14
+
+ANALYSIS CRITERIA
+------------------------------------------------------------
+1. Negative numerical values are excluded.
+2. Non-numerical values are excluded.
+3. Empty cells are excluded and counted separately.
+4. Zero and positive numerical values are considered valid.
+5. Minimum and maximum are calculated using valid values only.
+
+COLUMN-BY-COLUMN RESULTS
+============================================================
+
+Column: age
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 29.0
+Maximum: 77.0
+
+Column: sex
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 0.0
+Maximum: 1.0
+
+Column: cp
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 1.0
+Maximum: 4.0
+
+Column: trestbps
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 94.0
+Maximum: 200.0
+
+Column: chol
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 126.0
+Maximum: 564.0
+
+Column: fbs
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 0.0
+Maximum: 1.0
+
+Column: restecg
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 0.0
+Maximum: 2.0
+
+Column: thalach
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 71.0
+Maximum: 202.0
+
+Column: exang
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 0.0
+Maximum: 1.0
+
+Column: oldpeak
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 0.0
+Maximum: 6.2
+
+Column: slope
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 1.0
+Maximum: 3.0
+
+Column: ca
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 4
+Missing values: 0
+Valid numerical values: 299
+Minimum: 0.0
+Maximum: 3.0
+
+Column: thal
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 2
+Missing values: 0
+Valid numerical values: 301
+Minimum: 3.0
+Maximum: 7.0
+
+Column: num
+----------------------------------------
+Total cells: 303
+Negative values: 0
+Non-numerical values: 0
+Missing values: 0
+Valid numerical values: 303
+Minimum: 0
+Maximum: 4
+
+============================================================
+END OF REPORT

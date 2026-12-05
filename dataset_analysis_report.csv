@@ -1,0 +1,15 @@
+Column,Total Cells,Negative Values,Non-Numerical Values,Missing Values,Valid Numerical Values,Minimum,Maximum
+age,303,0,0,0,303,29.0,77.0
+sex,303,0,0,0,303,0.0,1.0
+cp,303,0,0,0,303,1.0,4.0
+trestbps,303,0,0,0,303,94.0,200.0
+chol,303,0,0,0,303,126.0,564.0
+fbs,303,0,0,0,303,0.0,1.0
+restecg,303,0,0,0,303,0.0,2.0
+thalach,303,0,0,0,303,71.0,202.0
+exang,303,0,0,0,303,0.0,1.0
+oldpeak,303,0,0,0,303,0.0,6.2
+slope,303,0,0,0,303,1.0,3.0
+ca,303,0,4,0,299,0.0,3.0
+thal,303,0,2,0,301,3.0,7.0
+num,303,0,0,0,303,0.0,4.0
