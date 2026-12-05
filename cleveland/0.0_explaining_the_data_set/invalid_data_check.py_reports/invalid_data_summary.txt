@@ -1,0 +1,45 @@
+INVALID DATA CHECK REPORT
+============================================================
+
+Dataset: processed.cleveland.csv
+Analysis date: 2026-12-05 17:23:39
+
+GENERAL STATISTICS
+------------------------------------------------------------
+Total rows: 303
+Total cells: 4242
+Rows containing invalid cells: 6
+Rows without invalid cells: 297
+
+INVALID CELL STATISTICS
+------------------------------------------------------------
+Total invalid cells: 6
+Negative values: 0
+Non-numerical values: 6
+Missing values: 0
+
+INVALID CELLS BY COLUMN
+------------------------------------------------------------
+  Column  Negative Values  Non-Numerical Values  Missing Values  Total Invalid Cells
+     age                0                     0               0                    0
+     sex                0                     0               0                    0
+      cp                0                     0               0                    0
+trestbps                0                     0               0                    0
+    chol                0                     0               0                    0
+     fbs                0                     0               0                    0
+ restecg                0                     0               0                    0
+ thalach                0                     0               0                    0
+   exang                0                     0               0                    0
+ oldpeak                0                     0               0                    0
+   slope                0                     0               0                    0
+      ca                0                     4               0                    4
+    thal                0                     2               0                    2
+     num                0                     0               0                    0
+
+INVALID DATA CRITERIA
+------------------------------------------------------------
+1. Negative numerical values are invalid.
+2. Non-numerical values are invalid.
+3. Missing values are invalid.
+4. Zero and positive numerical values are valid.
+5. A row is extracted if at least one cell is invalid.
