@@ -1,0 +1,17 @@
+DUPLICATE DATA CHECK REPORT
+==================================================
+
+Dataset: processed.cleveland.csv
+Analysis date: 2026-12-05 16:43:35
+
+Total rows: 303
+Unique rows: 303
+Duplicate rows: 0
+Duplicate percentage: 0.00%
+
+Duplicates found: No
+
+DUPLICATE DETECTION CRITERIA
+--------------------------------------------------
+A row is considered duplicated if all its column values match a previous row.
+The first occurrence of each row is considered the original and is not counted as a duplicate.
