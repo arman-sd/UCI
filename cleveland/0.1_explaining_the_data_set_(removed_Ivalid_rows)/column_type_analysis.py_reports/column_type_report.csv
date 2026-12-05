@@ -1,0 +1,15 @@
+Column,Python Data Type,Statistical Type,Unique Values,Missing Values,Minimum,Maximum,Mean,Median,Standard Deviation
+age,float64,Numerical - Continuous,41,0,29.0,77.0,54.54208754208754,56.0,9.049735681096763
+sex,float64,Categorical - Nominal,2,0,0.0,1.0,0.6767676767676768,1.0,0.46849996744100153
+cp,float64,Categorical - Nominal,4,0,1.0,4.0,3.1582491582491583,3.0,0.9648594099420292
+trestbps,float64,Numerical - Continuous,50,0,94.0,200.0,131.69360269360268,130.0,17.762806366599
+chol,float64,Numerical - Continuous,152,0,126.0,564.0,247.35016835016836,243.0,51.997582535138974
+fbs,float64,Categorical - Nominal,2,0,0.0,1.0,0.1447811447811448,0.0,0.3524739341254531
+restecg,float64,Categorical - Nominal,3,0,0.0,2.0,0.9966329966329966,1.0,0.9949138102637283
+thalach,float64,Numerical - Continuous,91,0,71.0,202.0,149.5993265993266,153.0,22.941562061360813
+exang,float64,Categorical - Nominal,2,0,0.0,1.0,0.3265993265993266,0.0,0.46976081219618643
+oldpeak,float64,Numerical - Continuous,40,0,0.0,6.2,1.0555555555555556,0.8,1.1661227818468956
+slope,float64,Categorical - Ordinal,3,0,1.0,3.0,1.6026936026936027,2.0,0.618186769637528
+ca,float64,Numerical - Discrete,4,0,0.0,3.0,0.6767676767676768,0.0,0.9389645263024485
+thal,float64,Categorical - Nominal,3,0,3.0,7.0,4.730639730639731,3.0,1.9386286411484301
+num,int64,Categorical - Ordinal (Target),5,0,0.0,4.0,0.9461279461279462,0.0,1.23455053526173

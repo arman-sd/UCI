@@ -1,0 +1,32 @@
+COLUMN TYPE ANALYSIS REPORT
+============================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-05 20:21:04.596109
+Number of rows: 297
+Number of columns: 14
+
+COLUMN INFORMATION
+------------------------------------------------------------
+  Column Python Data Type               Statistical Type  Unique Values  Missing Values  Minimum  Maximum       Mean  Median  Standard Deviation
+     age          float64         Numerical - Continuous             41               0     29.0     77.0  54.542088    56.0            9.049736
+     sex          float64          Categorical - Nominal              2               0      0.0      1.0   0.676768     1.0            0.468500
+      cp          float64          Categorical - Nominal              4               0      1.0      4.0   3.158249     3.0            0.964859
+trestbps          float64         Numerical - Continuous             50               0     94.0    200.0 131.693603   130.0           17.762806
+    chol          float64         Numerical - Continuous            152               0    126.0    564.0 247.350168   243.0           51.997583
+     fbs          float64          Categorical - Nominal              2               0      0.0      1.0   0.144781     0.0            0.352474
+ restecg          float64          Categorical - Nominal              3               0      0.0      2.0   0.996633     1.0            0.994914
+ thalach          float64         Numerical - Continuous             91               0     71.0    202.0 149.599327   153.0           22.941562
+   exang          float64          Categorical - Nominal              2               0      0.0      1.0   0.326599     0.0            0.469761
+ oldpeak          float64         Numerical - Continuous             40               0      0.0      6.2   1.055556     0.8            1.166123
+   slope          float64          Categorical - Ordinal              3               0      1.0      3.0   1.602694     2.0            0.618187
+      ca          float64           Numerical - Discrete              4               0      0.0      3.0   0.676768     0.0            0.938965
+    thal          float64          Categorical - Nominal              3               0      3.0      7.0   4.730640     3.0            1.938629
+     num            int64 Categorical - Ordinal (Target)              5               0      0.0      4.0   0.946128     0.0            1.234551
+
+STATISTICAL TYPE DEFINITIONS
+------------------------------------------------------------
+Numerical - Continuous: Quantitative measurements.
+Numerical - Discrete: Countable numerical values.
+Categorical - Nominal: Categories without an inherent order.
+Categorical - Ordinal: Categories with an inherent order.
