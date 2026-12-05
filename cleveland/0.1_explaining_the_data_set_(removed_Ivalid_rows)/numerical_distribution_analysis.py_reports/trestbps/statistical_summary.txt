@@ -1,0 +1,29 @@
+STATISTICAL ANALYSIS: trestbps
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-05 21:47:23.279230
+
+DESCRIPTIVE STATISTICS
+--------------------------------------------------
+Count: 297.0000
+Minimum: 94.0000
+Maximum: 200.0000
+Mean: 131.6936
+Median: 130.0000
+Standard Deviation: 17.7628
+Variance: 315.5173
+Q1: 120.0000
+Q2: 130.0000
+Q3: 140.0000
+IQR: 20.0000
+Skewness: 0.7001
+Kurtosis: 0.8150
+Potential Outliers: 9.0000
+
+OUTLIER DETECTION
+--------------------------------------------------
+Method: 1.5 × IQR rule
+Lower boundary: 90.0000
+Upper boundary: 170.0000
+Potential outliers: 9

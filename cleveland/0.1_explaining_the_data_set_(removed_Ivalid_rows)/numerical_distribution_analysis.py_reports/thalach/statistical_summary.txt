@@ -1,0 +1,29 @@
+STATISTICAL ANALYSIS: thalach
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-05 21:47:24.544869
+
+DESCRIPTIVE STATISTICS
+--------------------------------------------------
+Count: 297.0000
+Minimum: 71.0000
+Maximum: 202.0000
+Mean: 149.5993
+Median: 153.0000
+Standard Deviation: 22.9416
+Variance: 526.3153
+Q1: 133.0000
+Q2: 153.0000
+Q3: 166.0000
+IQR: 33.0000
+Skewness: -0.5365
+Kurtosis: -0.0518
+Potential Outliers: 1.0000
+
+OUTLIER DETECTION
+--------------------------------------------------
+Method: 1.5 × IQR rule
+Lower boundary: 83.5000
+Upper boundary: 215.5000
+Potential outliers: 1

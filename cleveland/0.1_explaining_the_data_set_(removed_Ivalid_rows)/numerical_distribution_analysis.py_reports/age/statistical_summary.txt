@@ -1,0 +1,29 @@
+STATISTICAL ANALYSIS: age
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-05 21:47:22.600617
+
+DESCRIPTIVE STATISTICS
+--------------------------------------------------
+Count: 297.0000
+Minimum: 29.0000
+Maximum: 77.0000
+Mean: 54.5421
+Median: 56.0000
+Standard Deviation: 9.0497
+Variance: 81.8977
+Q1: 48.0000
+Q2: 56.0000
+Q3: 61.0000
+IQR: 13.0000
+Skewness: -0.2198
+Kurtosis: -0.5218
+Potential Outliers: 0.0000
+
+OUTLIER DETECTION
+--------------------------------------------------
+Method: 1.5 × IQR rule
+Lower boundary: 28.5000
+Upper boundary: 80.5000
+Potential outliers: 0

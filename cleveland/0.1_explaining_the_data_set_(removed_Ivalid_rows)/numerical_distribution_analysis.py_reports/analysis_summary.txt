@@ -1,0 +1,22 @@
+NUMERICAL DISTRIBUTION ANALYSIS
+============================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Total rows: 297
+Analyzed columns: 5
+Analysis date: 2026-12-05 21:47:25.182575
+
+ANALYSIS METHODS
+------------------------------------------------------------
+1. Histograms for distribution analysis.
+2. Box plots for spread and outlier analysis.
+3. Descriptive statistics for each column.
+4. Potential outliers identified using the 1.5 × IQR rule.
+
+ANALYZED COLUMNS
+------------------------------------------------------------
+- age
+- trestbps
+- chol
+- thalach
+- oldpeak

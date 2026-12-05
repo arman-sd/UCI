@@ -1,0 +1,29 @@
+STATISTICAL ANALYSIS: oldpeak
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-05 21:47:25.177369
+
+DESCRIPTIVE STATISTICS
+--------------------------------------------------
+Count: 297.0000
+Minimum: 0.0000
+Maximum: 6.2000
+Mean: 1.0556
+Median: 0.8000
+Standard Deviation: 1.1661
+Variance: 1.3598
+Q1: 0.0000
+Q2: 0.8000
+Q3: 1.6000
+IQR: 1.6000
+Skewness: 1.2471
+Kurtosis: 1.5110
+Potential Outliers: 5.0000
+
+OUTLIER DETECTION
+--------------------------------------------------
+Method: 1.5 × IQR rule
+Lower boundary: -2.4000
+Upper boundary: 4.0000
+Potential outliers: 5

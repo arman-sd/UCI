@@ -1,0 +1,29 @@
+STATISTICAL ANALYSIS: chol
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-05 21:47:23.903935
+
+DESCRIPTIVE STATISTICS
+--------------------------------------------------
+Count: 297.0000
+Minimum: 126.0000
+Maximum: 564.0000
+Mean: 247.3502
+Median: 243.0000
+Standard Deviation: 51.9976
+Variance: 2703.7486
+Q1: 211.0000
+Q2: 243.0000
+Q3: 276.0000
+IQR: 65.0000
+Skewness: 1.1181
+Kurtosis: 4.4441
+Potential Outliers: 5.0000
+
+OUTLIER DETECTION
+--------------------------------------------------
+Method: 1.5 × IQR rule
+Lower boundary: 113.5000
+Upper boundary: 373.5000
+Potential outliers: 5
