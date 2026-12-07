@@ -1,0 +1,25 @@
+CATEGORICAL DISTRIBUTION ANALYSIS
+============================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Total rows: 297
+Analyzed columns: 8
+Analysis date: 2026-12-07 20:35:47.521824
+
+ANALYSIS METHODS
+------------------------------------------------------------
+1. Bar charts for category frequency distributions.
+2. Frequency counts for each category.
+3. Percentage distribution for each category.
+4. Most frequent category identification.
+
+ANALYZED COLUMNS
+------------------------------------------------------------
+- sex
+- cp
+- fbs
+- restecg
+- exang
+- slope
+- thal
+- num

@@ -1,0 +1,21 @@
+CATEGORICAL ANALYSIS: exang
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-07 20:35:46.415418
+
+GENERAL STATISTICS
+--------------------------------------------------
+Column: exang
+Variable Type: Nominal
+Total Observations: 297
+Unique Categories: 2
+Most Frequent Category: 0.0
+Highest Frequency: 200
+Lowest Frequency: 97
+
+FREQUENCY DISTRIBUTION
+--------------------------------------------------
+ Category  Frequency  Percentage
+      0.0        200   67.340067
+      1.0         97   32.659933

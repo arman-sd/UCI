@@ -1,0 +1,24 @@
+CATEGORICAL ANALYSIS: num
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-07 20:35:47.518653
+
+GENERAL STATISTICS
+--------------------------------------------------
+Column: num
+Variable Type: Ordinal - Target
+Total Observations: 297
+Unique Categories: 5
+Most Frequent Category: 0
+Highest Frequency: 160
+Lowest Frequency: 13
+
+FREQUENCY DISTRIBUTION
+--------------------------------------------------
+ Category  Frequency  Percentage
+        0        160   53.872054
+        1         54   18.181818
+        2         35   11.784512
+        3         35   11.784512
+        4         13    4.377104

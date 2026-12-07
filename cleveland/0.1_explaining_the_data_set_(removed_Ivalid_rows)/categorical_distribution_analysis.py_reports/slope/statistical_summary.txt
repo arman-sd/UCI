@@ -1,0 +1,22 @@
+CATEGORICAL ANALYSIS: slope
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-07 20:35:46.772961
+
+GENERAL STATISTICS
+--------------------------------------------------
+Column: slope
+Variable Type: Ordinal
+Total Observations: 297
+Unique Categories: 3
+Most Frequent Category: 1.0
+Highest Frequency: 139
+Lowest Frequency: 21
+
+FREQUENCY DISTRIBUTION
+--------------------------------------------------
+ Category  Frequency  Percentage
+      1.0        139   46.801347
+      2.0        137   46.127946
+      3.0         21    7.070707

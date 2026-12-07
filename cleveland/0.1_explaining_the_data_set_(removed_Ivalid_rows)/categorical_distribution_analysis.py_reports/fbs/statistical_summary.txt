@@ -1,0 +1,21 @@
+CATEGORICAL ANALYSIS: fbs
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-07 20:35:45.473460
+
+GENERAL STATISTICS
+--------------------------------------------------
+Column: fbs
+Variable Type: Nominal
+Total Observations: 297
+Unique Categories: 2
+Most Frequent Category: 0.0
+Highest Frequency: 254
+Lowest Frequency: 43
+
+FREQUENCY DISTRIBUTION
+--------------------------------------------------
+ Category  Frequency  Percentage
+      0.0        254   85.521886
+      1.0         43   14.478114

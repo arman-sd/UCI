@@ -1,0 +1,21 @@
+CATEGORICAL ANALYSIS: sex
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-07 20:35:44.520944
+
+GENERAL STATISTICS
+--------------------------------------------------
+Column: sex
+Variable Type: Nominal
+Total Observations: 297
+Unique Categories: 2
+Most Frequent Category: 1.0
+Highest Frequency: 201
+Lowest Frequency: 96
+
+FREQUENCY DISTRIBUTION
+--------------------------------------------------
+ Category  Frequency  Percentage
+      0.0         96   32.323232
+      1.0        201   67.676768

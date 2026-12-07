@@ -1,0 +1,22 @@
+CATEGORICAL ANALYSIS: thal
+==================================================
+
+Dataset: processed.cleveland_cleaned.csv
+Analysis date: 2026-12-07 20:35:47.143788
+
+GENERAL STATISTICS
+--------------------------------------------------
+Column: thal
+Variable Type: Nominal
+Total Observations: 297
+Unique Categories: 3
+Most Frequent Category: 3.0
+Highest Frequency: 164
+Lowest Frequency: 18
+
+FREQUENCY DISTRIBUTION
+--------------------------------------------------
+ Category  Frequency  Percentage
+      3.0        164   55.218855
+      6.0         18    6.060606
+      7.0        115   38.720539
