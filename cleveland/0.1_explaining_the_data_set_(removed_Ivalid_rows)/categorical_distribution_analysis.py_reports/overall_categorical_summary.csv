@@ -6,4 +6,5 @@ restecg,Nominal,297,3,0.0,147,4
 exang,Nominal,297,2,0.0,200,97
 slope,Ordinal,297,3,1.0,139,21
 thal,Nominal,297,3,3.0,164,18
+ca,Nominal,297,4,0.0,174,20
 num,Ordinal - Target,297,5,0.0,160,13

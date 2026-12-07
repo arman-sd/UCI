@@ -2,7 +2,7 @@ CATEGORICAL ANALYSIS: slope
 ==================================================
 
 Dataset: processed.cleveland_cleaned.csv
-Analysis date: 2026-12-07 20:35:46.772961
+Analysis date: 2026-12-07 22:40:12.567681
 
 GENERAL STATISTICS
 --------------------------------------------------

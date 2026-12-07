@@ -2,7 +2,7 @@ CATEGORICAL ANALYSIS: thal
 ==================================================
 
 Dataset: processed.cleveland_cleaned.csv
-Analysis date: 2026-12-07 20:35:47.143788
+Analysis date: 2026-12-07 22:40:12.977417
 
 GENERAL STATISTICS
 --------------------------------------------------

@@ -30,7 +30,8 @@ CATEGORICAL_COLUMNS = [
     "restecg",
     "exang",
     "slope",
-    "thal"
+    "thal",
+    "ca"
 ]
 
 # Target variable, analyzed separately

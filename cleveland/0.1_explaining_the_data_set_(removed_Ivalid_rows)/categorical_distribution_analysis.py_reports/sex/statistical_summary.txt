@@ -2,7 +2,7 @@ CATEGORICAL ANALYSIS: sex
 ==================================================
 
 Dataset: processed.cleveland_cleaned.csv
-Analysis date: 2026-12-07 20:35:44.520944
+Analysis date: 2026-12-07 22:40:10.736842
 
 GENERAL STATISTICS
 --------------------------------------------------
