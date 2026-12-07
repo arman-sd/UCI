@@ -1,0 +1,20 @@
+STRATIFIED 5-FOLD CROSS-VALIDATION
+=============================================
+
+Original dataset: processed.cleveland_cleaned.csv
+Total samples: 297
+Number of folds: 5
+Random state: 42
+
+Binary target distribution:
+num
+0    160
+1    137
+
+Fold summary:
+ Fold  Train Samples  Test Samples  Train Class 0  Train Class 1  Test Class 0  Test Class 1
+    1            237            60            128            109            32            28
+    2            237            60            128            109            32            28
+    3            238            59            128            110            32            27
+    4            238            59            128            110            32            27
+    5            238            59            128            110            32            27
