@@ -1,0 +1,24 @@
+STANDARD SCALED DATASET FEATURE NAMES
+=============================================
+
+1. age
+2. sex
+3. cp_1.0
+4. cp_2.0
+5. cp_3.0
+6. cp_4.0
+7. trestbps
+8. chol
+9. fbs
+10. restecg_0.0
+11. restecg_1.0
+12. restecg_2.0
+13. thalach
+14. exang
+15. oldpeak
+16. slope
+17. ca
+18. thal_3.0
+19. thal_6.0
+20. thal_7.0
+21. num

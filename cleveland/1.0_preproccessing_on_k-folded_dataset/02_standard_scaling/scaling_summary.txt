@@ -1,0 +1,14 @@
+STANDARD SCALING SUMMARY
+=============================================
+
+Scaling method: StandardScaler
+Number of folds: 5
+Number of scaled features: 20
+Target column: num (not scaled)
+
+Scaling procedure:
+- Each fold has its own independent scaler.
+- Scaler is fitted only on training data.
+- Test data is transformed using the training scaler.
+- All input features are scaled, including ordinal features.
+- Target labels remain unchanged.
