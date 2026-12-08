@@ -28,7 +28,7 @@ ORDINAL_COLUMNS = ["slope", "ca"]
 # produces exactly the same one-hot encoded columns.
 ONE_HOT_CATEGORIES = [
     [1, 2, 3, 4],  # cp
-    [0, 1],        # fbs
+    [0, 1, 2],        # fbs
     [3, 6, 7]      # thal
 ]
 
@@ -136,7 +136,7 @@ def validate_categories(df, filename):
 
     allowed_categories = {
         "cp": set(ONE_HOT_CATEGORIES[0]),
-        "fbs": set(ONE_HOT_CATEGORIES[1]),
+        "restecg": set(ONE_HOT_CATEGORIES[1]),
         "thal": set(ONE_HOT_CATEGORIES[2]),
         "slope": set(ORDINAL_CATEGORIES[0]),
         "ca": set(ORDINAL_CATEGORIES[1])
