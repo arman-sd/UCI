@@ -1,9 +1,7 @@
-
 from pathlib import Path
 
-import pandas as pd
 import joblib
-
+import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
 
@@ -18,9 +16,8 @@ OUTPUT_DIR = BASE_DIR / "02_standard_scaling"
 
 N_SPLITS = 5
 
-TARGET_COLUMN = "num"
-
-FEATURE_NAMES = [
+# Column names after categorical encoding
+COLUMN_NAMES = [
     "age",
     "sex",
     "cp_1.0",
@@ -41,9 +38,21 @@ FEATURE_NAMES = [
     "thal_3.0",
     "thal_6.0",
     "thal_7.0",
+    "num"
 ]
 
-COLUMN_NAMES = FEATURE_NAMES + [TARGET_COLUMN]
+# Features to be scaled
+SCALED_COLUMNS = [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+    "slope",
+    "ca"
+]
+
+TARGET_COLUMN = "num"
 
 
 # --------------------------------------------------
@@ -54,7 +63,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 # --------------------------------------------------
-# Validate input directory
+# Validate configuration
 # --------------------------------------------------
 
 if not INPUT_DIR.exists():
@@ -62,27 +71,33 @@ if not INPUT_DIR.exists():
         f"Input directory not found: {INPUT_DIR}"
     )
 
+for column in SCALED_COLUMNS:
+    if column not in COLUMN_NAMES:
+        raise ValueError(
+            f"Scaling column '{column}' is not in COLUMN_NAMES."
+        )
+
+if TARGET_COLUMN in SCALED_COLUMNS:
+    raise ValueError("The target column must not be scaled.")
+
 
 # --------------------------------------------------
 # Process each fold independently
 # --------------------------------------------------
 
+summary = []
+
 for fold in range(1, N_SPLITS + 1):
 
     print(f"\nProcessing fold {fold}...")
 
-    # Input paths
+    # Input file paths
     train_path = INPUT_DIR / f"train_fold_{fold}.csv"
     test_path = INPUT_DIR / f"test_fold_{fold}.csv"
 
-    if not train_path.exists():
+    if not train_path.exists() or not test_path.exists():
         raise FileNotFoundError(
-            f"Training dataset not found: {train_path}"
-        )
-
-    if not test_path.exists():
-        raise FileNotFoundError(
-            f"Testing dataset not found: {test_path}"
+            f"Missing train/test files for fold {fold}."
         )
 
     # Load datasets
@@ -98,22 +113,38 @@ for fold in range(1, N_SPLITS + 1):
         names=COLUMN_NAMES
     )
 
-    # Separate features and target
-    X_train = train_df[FEATURE_NAMES]
-    y_train = train_df[TARGET_COLUMN]
-
-    X_test = test_df[FEATURE_NAMES]
-    y_test = test_df[TARGET_COLUMN]
-
-    # Validate target values
-    if not set(y_train.unique()).issubset({0, 1}):
+    # Check dataset dimensions
+    if list(train_df.columns) != list(test_df.columns):
         raise ValueError(
-            f"Invalid target values in training fold {fold}."
+            f"Train/test columns do not match in fold {fold}."
         )
 
-    if not set(y_test.unique()).issubset({0, 1}):
+    if train_df.empty or test_df.empty:
         raise ValueError(
-            f"Invalid target values in testing fold {fold}."
+            f"Empty train or test dataset in fold {fold}."
+        )
+
+    # Convert selected features to numeric
+    for column in SCALED_COLUMNS:
+        train_df[column] = pd.to_numeric(
+            train_df[column],
+            errors="raise"
+        )
+
+        test_df[column] = pd.to_numeric(
+            test_df[column],
+            errors="raise"
+        )
+
+    # Check for missing values
+    if train_df[SCALED_COLUMNS].isna().any().any():
+        raise ValueError(
+            f"Missing values in training features of fold {fold}."
+        )
+
+    if test_df[SCALED_COLUMNS].isna().any().any():
+        raise ValueError(
+            f"Missing values in testing features of fold {fold}."
         )
 
     # --------------------------------------------------
@@ -122,50 +153,39 @@ for fold in range(1, N_SPLITS + 1):
 
     scaler = StandardScaler()
 
-    X_train_scaled = scaler.fit_transform(X_train)
+    scaler.fit(train_df[SCALED_COLUMNS])
 
-    # Transform test data using the same fitted scaler
-    X_test_scaled = scaler.transform(X_test)
-
-    # Convert scaled arrays back to DataFrames
-    X_train_scaled_df = pd.DataFrame(
-        X_train_scaled,
-        columns=FEATURE_NAMES
+    # Transform training data
+    train_df[SCALED_COLUMNS] = scaler.transform(
+        train_df[SCALED_COLUMNS]
     )
 
-    X_test_scaled_df = pd.DataFrame(
-        X_test_scaled,
-        columns=FEATURE_NAMES
+    # Transform testing data using the training scaler
+    test_df[SCALED_COLUMNS] = scaler.transform(
+        test_df[SCALED_COLUMNS]
     )
-
-    # Restore target column without scaling
-    train_scaled_df = X_train_scaled_df.copy()
-    train_scaled_df[TARGET_COLUMN] = y_train.reset_index(drop=True)
-
-    test_scaled_df = X_test_scaled_df.copy()
-    test_scaled_df[TARGET_COLUMN] = y_test.reset_index(drop=True)
-
-    # Ensure consistent column order
-    train_scaled_df = train_scaled_df[COLUMN_NAMES]
-    test_scaled_df = test_scaled_df[COLUMN_NAMES]
 
     # --------------------------------------------------
     # Create fold-specific output directory
     # --------------------------------------------------
 
     fold_output_dir = OUTPUT_DIR / f"fold_{fold}"
-    fold_output_dir.mkdir(parents=True, exist_ok=True)
+
+    fold_output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     # Save scaled training dataset
-    train_scaled_df.to_csv(
-        fold_output_dir / f"train_fold_{fold}_scaled.csv",
+    train_df.to_csv(
+        fold_output_dir / f"train_fold_{fold}.csv",
         index=False,
         header=False
     )
 
     # Save scaled testing dataset
-    test_scaled_df.to_csv(
-        fold_output_dir / f"test_fold_{fold}_scaled.csv",
+    test_df.to_csv(
+        fold_output_dir / f"test_fold_{fold}.csv",
         index=False,
         header=False
     )
@@ -173,13 +193,26 @@ for fold in range(1, N_SPLITS + 1):
     # Save fitted scaler
     joblib.dump(
         scaler,
-        fold_output_dir / f"standard_scaler_fold_{fold}.pkl"
+        fold_output_dir / f"standard_scaler_fold_{fold}.joblib"
     )
 
-    print(f"  Training samples: {len(train_scaled_df)}")
-    print(f"  Testing samples: {len(test_scaled_df)}")
-    print(f"  Scaled features: {len(FEATURE_NAMES)}")
-    print(f"  Scaler saved: standard_scaler_fold_{fold}.pkl")
+    # --------------------------------------------------
+    # Record scaling information
+    # --------------------------------------------------
+
+    fold_summary = {
+        "Fold": fold,
+        "Training Samples": len(train_df),
+        "Testing Samples": len(test_df),
+        "Number of Scaled Features": len(SCALED_COLUMNS)
+    }
+
+    summary.append(fold_summary)
+
+    print(f"  Training samples: {len(train_df)}")
+    print(f"  Testing samples: {len(test_df)}")
+    print(f"  Scaled features: {len(SCALED_COLUMNS)}")
+    print(f"  Saved to: {fold_output_dir}")
 
 
 # --------------------------------------------------
@@ -192,16 +225,23 @@ with open(
     encoding="utf-8"
 ) as file:
 
-    file.write("STANDARD SCALED DATASET FEATURE NAMES\n")
-    file.write("=" * 45 + "\n\n")
+    file.write("DATASET FEATURE NAMES\n")
+    file.write("=" * 40 + "\n\n")
 
     for index, name in enumerate(COLUMN_NAMES, start=1):
         file.write(f"{index}. {name}\n")
 
 
 # --------------------------------------------------
-# Save processing summary
+# Save scaling summary
 # --------------------------------------------------
+
+summary_df = pd.DataFrame(summary)
+
+summary_df.to_csv(
+    OUTPUT_DIR / "scaling_summary.csv",
+    index=False
+)
 
 with open(
     OUTPUT_DIR / "scaling_summary.txt",
@@ -213,18 +253,31 @@ with open(
     file.write("=" * 45 + "\n\n")
 
     file.write("Scaling method: StandardScaler\n")
-    file.write("Number of folds: 5\n")
-    file.write("Number of scaled features: 20\n")
-    file.write("Target column: num (not scaled)\n\n")
+    file.write(f"Number of folds: {N_SPLITS}\n")
+    file.write(f"Number of scaled features: {len(SCALED_COLUMNS)}\n")
+    file.write(f"Target column: {TARGET_COLUMN} (not scaled)\n\n")
 
-    file.write("Scaling procedure:\n")
+    file.write("Scaled columns:\n")
+
+    for column in SCALED_COLUMNS:
+        file.write(f"  - {column}\n")
+
+    file.write("\nScaling procedure:\n")
     file.write("- Each fold has its own independent scaler.\n")
     file.write("- Scaler is fitted only on training data.\n")
     file.write("- Test data is transformed using the training scaler.\n")
-    file.write("- All input features are scaled, including ordinal features.\n")
-    file.write("- Target labels remain unchanged.\n")
+    file.write("- One-hot encoded features remain unchanged.\n")
+    file.write("- Target labels remain unchanged.\n\n")
 
-print("\n" + "=" * 45)
+    file.write("Fold summary:\n")
+    file.write(summary_df.to_string(index=False))
+
+
+# --------------------------------------------------
+# Completion
+# --------------------------------------------------
+
+print("\n" + "=" * 50)
 print("STANDARD SCALING COMPLETED")
 print(f"Results saved in: {OUTPUT_DIR}")
-print("=" * 45)
+print("=" * 50)
