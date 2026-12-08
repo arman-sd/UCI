@@ -1,0 +1,18 @@
+CATEGORICAL ENCODING SUMMARY
+========================================
+
+One-hot encoding:
+  cp: 1, 2, 3, 4
+  fbs: 0, 1
+  thal: 3, 6, 7
+
+Ordinal encoding:
+  slope: 1 < 2 < 3
+  ca: 0 < 1 < 2 < 3
+
+All encoders were fitted separately on each
+training fold and applied to its corresponding test fold.
+
+Original feature count: 14
+Encoded feature count: 20
+Number of folds: 5
