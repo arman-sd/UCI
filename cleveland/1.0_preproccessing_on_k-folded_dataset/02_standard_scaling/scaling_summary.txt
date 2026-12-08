@@ -1,0 +1,31 @@
+STANDARD SCALING SUMMARY
+=============================================
+
+Scaling method: StandardScaler
+Number of folds: 5
+Number of scaled features: 7
+Target column: num (not scaled)
+
+Scaled columns:
+  - age
+  - trestbps
+  - chol
+  - thalach
+  - oldpeak
+  - slope
+  - ca
+
+Scaling procedure:
+- Each fold has its own independent scaler.
+- Scaler is fitted only on training data.
+- Test data is transformed using the training scaler.
+- One-hot encoded features remain unchanged.
+- Target labels remain unchanged.
+
+Fold summary:
+ Fold  Training Samples  Testing Samples  Number of Scaled Features
+    1               237               60                          7
+    2               237               60                          7
+    3               238               59                          7
+    4               238               59                          7
+    5               238               59                          7
