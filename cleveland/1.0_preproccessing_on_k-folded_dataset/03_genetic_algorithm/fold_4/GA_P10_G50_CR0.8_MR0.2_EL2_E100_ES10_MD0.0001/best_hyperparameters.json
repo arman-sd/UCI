@@ -1,0 +1,15 @@
+{
+    "fold": 4,
+    "fitness_f2": 0.873015873015873,
+    "hidden_layers": [
+        85
+    ],
+    "activation": "Tanh",
+    "dropout": 0.27306549616563003,
+    "learning_rate": 0.0001481953722500522,
+    "weight_decay": 3.557091009426705e-06,
+    "batch_size": 32,
+    "threshold": 0.16477523029517674,
+    "best_epoch": 100,
+    "validation_loss": 0.4503573477268219
+}
