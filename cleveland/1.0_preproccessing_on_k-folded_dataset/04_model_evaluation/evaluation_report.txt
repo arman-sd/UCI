@@ -1,0 +1,42 @@
+MLP GENETIC ALGORITHM - TEST EVALUATION REPORT
+=================================================================
+
+Experiment: GA_P20_G50_CR0.8_MR0.2_EL2_E100_ES10_MD0.0001
+Device: cuda
+Number of folds: 5
+Total test samples: 297
+
+MEAN AND STANDARD DEVIATION ACROSS FOLDS
+-----------------------------------------------------------------
+     Metric   Mean    Std
+         F2 0.8452 0.0694
+         F1 0.7958 0.0647
+  Precision 0.7275 0.0727
+     Recall 0.8828 0.0808
+Specificity 0.7125 0.0973
+   Accuracy 0.7908 0.0663
+    ROC_AUC 0.9061 0.0431
+     PR_AUC 0.8985 0.0418
+
+INDIVIDUAL FOLD RESULTS
+-----------------------------------------------------------------
+    F2     F1  Precision  Recall  Specificity  Accuracy  ROC_AUC  PR_AUC  TN  FP  FN  TP  Fold  Threshold  Test_Samples
+0.8966 0.8525     0.7879  0.9286       0.7812    0.8500   0.9487  0.9422  25   7   2  26     1     0.2721            60
+0.8741 0.8475     0.8065  0.8929       0.8125    0.8500   0.9129  0.8701  26   6   3  25     2     0.3490            60
+0.7246 0.7018     0.6667  0.7407       0.6875    0.7119   0.8391  0.8472  22  10   7  20     3     0.2872            59
+0.8503 0.7576     0.6410  0.9259       0.5625    0.7288   0.8935  0.8939  18  14   2  25     4     0.1151            59
+0.8803 0.8197     0.7353  0.9259       0.7188    0.8136   0.9363  0.9388  23   9   2  25     5     0.2511            59
+
+POOLED OUT-OF-FOLD RESULTS
+-----------------------------------------------------------------
+    F2     F1  Precision  Recall  Specificity  Accuracy  ROC_AUC  PR_AUC  TN  FP  FN  TP
+0.8462 0.7961     0.7246  0.8832       0.7125    0.7912   0.8982  0.8837 114  46  16 121
+
+NOTES
+-----------------------------------------------------------------
+1. Each model was evaluated on its corresponding untouched test fold.
+2. Each model used its own threshold selected during genetic algorithm optimization.
+3. No training or threshold optimization was performed during evaluation.
+4. Mean and standard deviation summarize the individual fold metrics.
+5. Pooled metrics were calculated by combining all five test-fold predictions.
+6. PR_AUC represents average precision (area under the precision-recall curve summary).
