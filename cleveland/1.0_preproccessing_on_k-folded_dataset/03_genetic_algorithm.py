@@ -79,7 +79,7 @@ INPUT_SIZE = len(FEATURE_COLUMNS)
 
 # Population size.
 # Range to consider: 10 - 100
-POPULATION_SIZE = 10
+POPULATION_SIZE = 20
 
 # Maximum number of generations.
 # Range to consider: 10 - 100

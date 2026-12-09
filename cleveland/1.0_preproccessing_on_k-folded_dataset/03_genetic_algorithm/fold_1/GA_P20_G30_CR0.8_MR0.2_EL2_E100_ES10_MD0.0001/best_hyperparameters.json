@@ -1,16 +1,15 @@
 {
     "fold": 1,
-    "fitness_f2": 0.9401709401709402,
+    "fitness_f2": 0.9565217391304348,
     "hidden_layers": [
-        62,
-        49
+        149
     ],
-    "activation": "ReLU",
-    "dropout": 0.1435763081612231,
-    "learning_rate": 0.008584908939910919,
-    "weight_decay": 9.846556775031912e-05,
-    "batch_size": 32,
-    "threshold": 0.3062839767803876,
-    "best_epoch": 2,
-    "validation_loss": 0.30606165528297424
+    "activation": "LeakyReLU",
+    "dropout": 0.2982533876135221,
+    "learning_rate": 9.96579624153618e-05,
+    "weight_decay": 0.00013845452222186705,
+    "batch_size": 128,
+    "threshold": 0.43773908526016514,
+    "best_epoch": 100,
+    "validation_loss": 0.5069083571434021
 }

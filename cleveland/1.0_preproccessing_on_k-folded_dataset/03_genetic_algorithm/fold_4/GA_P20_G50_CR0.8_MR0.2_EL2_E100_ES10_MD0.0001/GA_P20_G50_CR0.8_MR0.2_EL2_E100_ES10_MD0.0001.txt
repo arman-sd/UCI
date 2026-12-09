@@ -1,0 +1,145 @@
+GENETIC ALGORITHM - MLP EXPERIMENT REPORT
+=================================================================
+
+Fold: 4
+Experiment: GA_P20_G50_CR0.8_MR0.2_EL2_E100_ES10_MD0.0001
+Device: cuda
+
+1. DATASET INFORMATION
+----------------------------------------
+total_samples: 238
+training_samples: 190
+validation_samples: 48
+class_0: 128
+class_1: 110
+training_class_0: 102
+training_class_1: 88
+validation_class_0: 26
+validation_class_1: 22
+
+Input features:
+age, sex, cp_1.0, cp_2.0, cp_3.0, cp_4.0, trestbps, chol, fbs, restecg_0.0, restecg_1.0, restecg_2.0, thalach, exang, oldpeak, slope, ca, thal_3.0, thal_6.0, thal_7.0
+
+Target: num
+Target classes: 0 = No disease, 1 = Disease
+
+2. GENETIC ALGORITHM PARAMETERS
+----------------------------------------
+Population size: 20
+Maximum generations: 50
+Crossover probability: 0.8
+Mutation probability: 0.2
+Elitism: 2
+Tournament size: 3
+Random state: 42
+
+3. TRAINING PARAMETERS
+----------------------------------------
+Loss function: BCEWithLogitsLoss
+Evaluation metric: F2-score
+F-beta: 2.0
+Maximum epochs: 100
+Early stopping patience: 10
+Minimum delta: 0.0001
+Validation percentage: 0.2
+Early stopping monitor: Validation loss
+
+4. GENE SEARCH RANGES
+----------------------------------------
+Hidden layers: (1, 3)
+First hidden layer neurons: (16, 126)
+Other hidden layer neurons: (8, 126)
+Activation functions: ['ReLU', 'LeakyReLU', 'ELU', 'Tanh']
+Dropout: (0.1, 0.5)
+Learning rate: (1e-05, 0.01)
+Weight decay: (1e-06, 0.01)
+Batch sizes: [16, 32]
+F2 threshold: (0.1, 0.9)
+
+Neuron constraint: Each hidden layer after the first has no more neurons than its preceding hidden layer.
+Learning rate and weight decay use logarithmic sampling.
+
+5. BEST INDIVIDUAL
+----------------------------------------
+hidden_layers: [102, 102, 53]
+activation: ReLU
+dropout: 0.2514271669169446
+learning_rate: 0.0017656634393398635
+weight_decay: 0.0010895030156466536
+batch_size: 32
+threshold: 0.11514908158023243
+
+6. BEST MODEL RESULTS
+----------------------------------------
+Best validation F2-score: 0.916667
+Best validation loss: 0.433837
+Best checkpoint epoch: 9
+
+7. GENERATION PROGRESSION
+----------------------------------------
+ Generation  Best_F2  Average_F2  Global_Best_F2
+          1 0.866142    0.712000        0.866142
+          2 0.866142    0.785346        0.866142
+          3 0.866142    0.768031        0.866142
+          4 0.873016    0.827192        0.873016
+          5 0.873016    0.791123        0.873016
+          6 0.873016    0.800271        0.873016
+          7 0.873016    0.842836        0.873016
+          8 0.880000    0.832327        0.880000
+          9 0.880000    0.809514        0.880000
+         10 0.882353    0.837817        0.882353
+         11 0.882353    0.834662        0.882353
+         12 0.882353    0.828511        0.882353
+         13 0.882353    0.752256        0.882353
+         14 0.882353    0.791882        0.882353
+         15 0.882353    0.836484        0.882353
+         16 0.882353    0.843780        0.882353
+         17 0.882353    0.828764        0.882353
+         18 0.882353    0.770447        0.882353
+         19 0.882353    0.809780        0.882353
+         20 0.882353    0.819909        0.882353
+         21 0.882353    0.814605        0.882353
+         22 0.887097    0.814174        0.887097
+         23 0.887097    0.823782        0.887097
+         24 0.887097    0.806308        0.887097
+         25 0.909091    0.792180        0.909091
+         26 0.909091    0.820868        0.909091
+         27 0.909091    0.822845        0.909091
+         28 0.909091    0.820678        0.909091
+         29 0.909091    0.822434        0.909091
+         30 0.909091    0.822213        0.909091
+         31 0.909091    0.834823        0.909091
+         32 0.909091    0.816538        0.909091
+         33 0.909091    0.797767        0.909091
+         34 0.909091    0.812221        0.909091
+         35 0.909091    0.821590        0.909091
+         36 0.909091    0.824349        0.909091
+         37 0.909091    0.832912        0.909091
+         38 0.909091    0.842877        0.909091
+         39 0.909091    0.831796        0.909091
+         40 0.909091    0.809829        0.909091
+         41 0.916667    0.822539        0.916667
+         42 0.916667    0.817777        0.916667
+         43 0.916667    0.835791        0.916667
+         44 0.916667    0.819579        0.916667
+         45 0.916667    0.840569        0.916667
+         46 0.916667    0.819046        0.916667
+         47 0.916667    0.817206        0.916667
+         48 0.916667    0.819881        0.916667
+         49 0.916667    0.826524        0.916667
+         50 0.916667    0.802513        0.916667
+
+8. SAVED FILES
+----------------------------------------
+best_model.pth
+best_hyperparameters.json
+generation_history.csv
+GA_P20_G50_CR0.8_MR0.2_EL2_E100_ES10_MD0.0001.txt
+
+9. METHODOLOGICAL NOTES
+----------------------------------------
+The corresponding test dataset was not loaded or used during hyperparameter optimization.
+The training dataset was divided into training and validation subsets using stratified sampling.
+Fitness was calculated using validation F2-score and the individual's threshold.
+Early stopping monitored validation loss.
+The saved model contains the best validation-loss checkpoint of the best GA individual.

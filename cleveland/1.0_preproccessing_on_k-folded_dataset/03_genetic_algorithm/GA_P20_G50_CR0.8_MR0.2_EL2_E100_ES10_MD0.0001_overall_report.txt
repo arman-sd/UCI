@@ -1,0 +1,19 @@
+OVERALL GENETIC ALGORITHM RESULTS
+=================================================================
+
+Experiment: GA_P20_G50_CR0.8_MR0.2_EL2_E100_ES10_MD0.0001
+Number of folds: 5
+
+ Fold  Best_F2  Best_Validation_Loss  Best_Epoch  Threshold  Hidden_Layers Activation  Dropout  Learning_Rate  Weight_Decay  Batch_Size                                    Experiment
+    1 0.940171              0.320641           2   0.272112  [101, 54, 37]        ELU 0.128891       0.002768      0.000002          32 GA_P20_G50_CR0.8_MR0.2_EL2_E100_ES10_MD0.0001
+    2 0.929204              0.383205          79   0.348969   [84, 48, 17]        ELU 0.356852       0.000101      0.002347          16 GA_P20_G50_CR0.8_MR0.2_EL2_E100_ES10_MD0.0001
+    3 0.945946              0.321765           4   0.287243  [118, 39, 21]        ELU 0.128895       0.003327      0.002199          32 GA_P20_G50_CR0.8_MR0.2_EL2_E100_ES10_MD0.0001
+    4 0.916667              0.433837           9   0.115149 [102, 102, 53]       ReLU 0.251427       0.001766      0.001090          32 GA_P20_G50_CR0.8_MR0.2_EL2_E100_ES10_MD0.0001
+    5 0.956522              0.285096           9   0.251062  [120, 90, 13]  LeakyReLU 0.499697       0.003380      0.000220          16 GA_P20_G50_CR0.8_MR0.2_EL2_E100_ES10_MD0.0001
+
+OVERALL PERFORMANCE
+----------------------------------------
+Mean validation F2-score: 0.937702
+Standard deviation: 0.015354
+
+These are validation results from independently optimized folds, not final test-set performance.
