@@ -1,0 +1,17 @@
+{
+    "fold": 2,
+    "fitness_f2": 0.8898305084745762,
+    "hidden_layers": [
+        45,
+        32,
+        13
+    ],
+    "activation": "ReLU",
+    "dropout": 0.20800061809695733,
+    "learning_rate": 0.000618462239392755,
+    "weight_decay": 6.139291186597625e-05,
+    "batch_size": 32,
+    "threshold": 0.17735473123669535,
+    "best_epoch": 27,
+    "validation_loss": 0.39227360486984253
+}

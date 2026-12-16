@@ -4,6 +4,7 @@ import json
 import math
 import random
 from pathlib import Path
+from datetime import datetime
 
 import numpy as np
 import pandas as pd
@@ -79,19 +80,19 @@ INPUT_SIZE = len(FEATURE_COLUMNS)
 
 # Population size.
 # Range to consider: 10 - 100
-POPULATION_SIZE = 20
+POPULATION_SIZE = 15
 
 # Maximum number of generations.
 # Range to consider: 10 - 100
-MAX_GENERATIONS = 50
+MAX_GENERATIONS = 30
 
 # Probability of crossover between two selected parents.
 # Range: 0.0 - 1.0
-CROSSOVER_PROBABILITY = 0.8
+CROSSOVER_PROBABILITY = 0.5
 
 # Probability of mutating each gene independently.
 # Range: 0.0 - 1.0
-MUTATION_PROBABILITY = 0.2
+MUTATION_PROBABILITY = 0.3
 
 # Number of best individuals copied to the next generation.
 # Range: 1 - POPULATION_SIZE - 1
@@ -109,15 +110,15 @@ TOURNAMENT_SIZE = 3
 # Maximum training epochs for each individual.
 # Default: 100
 # Range to consider: 50 - 300
-MAX_EPOCHS = 100
+MAX_EPOCHS = 50
 
 # Stop training if validation loss does not improve.
 # Range to consider: 5 - 30
-EARLY_STOPPING_PATIENCE = 10
+EARLY_STOPPING_PATIENCE = 5
 
 # Minimum required improvement in validation loss.
 # Range to consider: 0.00001 - 0.01
-MIN_DELTA = 0.0001
+MIN_DELTA = 0.001
 
 # F2-score beta.
 # Fixed at 2 as requested.
@@ -135,7 +136,7 @@ F_BETA = 2.0
 # Minimum hidden layers: 1
 # Maximum hidden layers: 5
 MIN_HIDDEN_LAYERS = 1
-MAX_HIDDEN_LAYERS = 3
+MAX_HIDDEN_LAYERS = 5
 
 
 # ------------------------------------------------------------
@@ -145,14 +146,14 @@ MAX_HIDDEN_LAYERS = 3
 # First hidden layer:
 # Minimum: 16
 # Maximum: 256
-FIRST_LAYER_MIN_NEURONS = 16
-FIRST_LAYER_MAX_NEURONS = 126
+FIRST_LAYER_MIN_NEURONS = 20
+FIRST_LAYER_MAX_NEURONS = 64
 
 # Subsequent hidden layers:
 # Minimum: 8
 # Maximum: 256
-OTHER_LAYER_MIN_NEURONS = 8
-OTHER_LAYER_MAX_NEURONS = 126
+OTHER_LAYER_MIN_NEURONS = 1
+OTHER_LAYER_MAX_NEURONS = 32
 
 # Constraint:
 # Every hidden layer after the first must have no more
@@ -167,8 +168,6 @@ OTHER_LAYER_MAX_NEURONS = 126
 # "ReLU", "LeakyReLU", "ELU", "Tanh"
 ACTIVATION_OPTIONS = [
     "ReLU",
-    "LeakyReLU",
-    "ELU",
     "Tanh"
 ]
 
@@ -191,7 +190,7 @@ DROPOUT_MAX = 0.5
 # Maximum: 0.01
 # Sampling: Logarithmic
 LEARNING_RATE_MIN = 0.00001
-LEARNING_RATE_MAX = 0.01
+LEARNING_RATE_MAX = 0.001
 
 
 # ------------------------------------------------------------
@@ -286,8 +285,9 @@ if MIN_DELTA < 0:
 # ============================================================
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
+date = datetime.now().strftime("%Y-%m-%d %H-%M-%S")
 EXPERIMENT_NAME = (
+    f"{date}"
     f"GA_P{POPULATION_SIZE}"
     f"_G{MAX_GENERATIONS}"
     f"_CR{CROSSOVER_PROBABILITY}"
